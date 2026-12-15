@@ -77,19 +77,6 @@ class SunshineDeviceTracker(SunshineEntity, TrackerEntity):
         return None
     
     @property
-    def battery_level(self) -> int | None:
-        """Return the battery level of the device."""
-        if scooter_data := self.coordinator.data.get(self.scooter_id):
-            if batteries := scooter_data.get("batteries"):
-                if battery0 := batteries.get("battery0"):
-                    if (level := battery0.get("level")) is not None:
-                        try:
-                            return int(level)
-                        except (ValueError, TypeError):
-                            _LOGGER.warning("Invalid battery level for scooter %s: %s", self.scooter_id, level)
-        return None
-    
-    @property
     def location_accuracy(self) -> int:
         """Return the location accuracy of the device."""
         # Return a default accuracy of 10 meters if not provided by API

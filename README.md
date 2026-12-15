@@ -1,7 +1,8 @@
 # Sunshine Scooter Home Assistant Integration
 
-[![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=librescoot&repository=sunshine-homeassistant&category=integration)
+<!-- ha-marketplace:exclude-start -->
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=librescoot&repository=sunshine-homeassistant&category=integration)
+<!-- ha-marketplace:exclude-end -->
 
 Part of the [Librescoot](https://librescoot.org/) open-source platform.
 
@@ -67,39 +68,40 @@ Each scooter is added as a device using its name as the friendly name (falls bac
 - **Stop Alarm**: Stop an active alarm
 - **Hibernate**: Put scooter into hibernation mode
 
-### Services
+### Actions
 
 - `sunshine.trigger_alarm`: Trigger alarm with custom duration
 - `sunshine.get_state`: Request fresh telemetry data
 - `sunshine.set_destination`: Set a navigation destination (latitude, longitude, optional address)
 - `sunshine.clear_destination`: Clear the current navigation destination
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
-### Option 1: HACS (Recommended)
+### Marketplace (Home Assistant 2026.11+)
 
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=librescoot&repository=sunshine-homeassistant&category=integration)
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=librescoot&repository=sunshine-homeassistant&category=integration)
 
-1. Click the button above to add this repository to HACS
-2. Or manually add the repository:
-   - Open HACS in Home Assistant
-   - Go to "Integrations"
-   - Click the three dots menu → "Custom repositories"
-   - Add `https://github.com/librescoot/sunshine-homeassistant` as an Integration
-3. Search for "Sunshine Scooter" in HACS
-4. Click "Download"
-5. Restart Home Assistant
-6. Go to Settings → Devices & Services → Add Integration
-7. Search for "Sunshine Scooter"
-8. Enter your API token (get from https://rescoot.org/account#new_token_form)
+1. Click the button above to open this repository in the Marketplace. If it is not in the catalog yet, add it as a custom repository when prompted.
+2. Install **Sunshine Scooter**.
+3. Go to **Settings** → **Devices & services** → **Add integration**, then search for **Sunshine Scooter**.
+4. Enter your API token (get one from https://rescoot.org/account#new_token_form).
 
-### Option 2: Manual Installation
+### HACS (Home Assistant 2026.10 and earlier)
 
-1. Copy the `custom_components/sunshine` folder to your Home Assistant `custom_components` directory
-2. Restart Home Assistant
-3. Go to Settings → Devices & Services → Add Integration
-4. Search for "Sunshine Scooter"
-5. Enter your API token (get from https://rescoot.org/account#new_token_form)
+1. Open HACS in Home Assistant, go to **Integrations**, and click the three dots menu → **Custom repositories**.
+2. Add `https://github.com/librescoot/sunshine-homeassistant` as an Integration.
+3. Search for **Sunshine Scooter**, click **Download**, and restart Home Assistant.
+4. Go to **Settings** → **Devices & services** → **Add integration**, then search for **Sunshine Scooter**.
+5. Enter your API token.
+
+### Manual Installation
+
+1. Copy the `custom_components/sunshine` folder to your Home Assistant `custom_components` directory.
+2. Restart Home Assistant.
+3. Go to **Settings** → **Devices & services** → **Add integration**, then search for **Sunshine Scooter**.
+4. Enter your API token.
+<!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 
@@ -113,13 +115,13 @@ The integration is configured through the UI. You'll need:
 ```yaml
 automation:
   - alias: "Auto-lock scooter when leaving home"
-    trigger:
-      - platform: zone
+    triggers:
+      - trigger: zone
         entity_id: device_tracker.YOUR_SCOOTER_location
         zone: zone.home
         event: leave
-    action:
-      - service: switch.turn_on
+    actions:
+      - action: switch.turn_on
         target:
           entity_id: switch.YOUR_SCOOTER_lock
 ```
@@ -128,12 +130,12 @@ automation:
 ```yaml
 automation:
   - alias: "Low battery notification"
-    trigger:
-      - platform: numeric_state
+    triggers:
+      - trigger: numeric_state
         entity_id: sensor.YOUR_SCOOTER_battery_level
         below: 20
-    action:
-      - service: notify.mobile_app
+    actions:
+      - action: notify.mobile_app
         data:
           message: "Scooter battery is low: {{ states('sensor.YOUR_SCOOTER_battery_level') }}%"
 ```
