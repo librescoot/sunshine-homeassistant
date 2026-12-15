@@ -9,8 +9,8 @@
           "base_url": "Base URL"
         },
         "data_description": {
-          "token": "Your Sunshine API bearer token. Get it from https://rescoot.org/account#new_token_form",
-          "base_url": "The base URL for the Sunshine API (default: https://sunshine.rescoot.org)"
+          "token": "Your Sunshine API bearer token from your rescoot.org account.",
+          "base_url": "The base URL for the Sunshine API."
         }
       }
     },
