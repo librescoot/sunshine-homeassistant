@@ -17,3 +17,5 @@ jobs:
         uses: "hacs/action@main"
         with:
           category: "integration"
+          # CC-BY-NC-SA is not an OSI license; change the license before removing this.
+          ignore: "license"
